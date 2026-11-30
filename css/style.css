@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap');
 
 /* ============================================================
    JALAL AWAN — Personal Consulting Website
@@ -9,30 +9,30 @@
 
 /* ── Variables (Refined Neo-Brutalism) ── */
 :root {
-  --black:      #000000;
-  --paper:      #FAFAFA;
+  --black:      #16130f;                  /* ink — text color, same warm near-black as index.html */
+  --paper:      #faf8f4;
   --white:      #ffffff;
   --off-white:  #ffffff;
-  --line:       #000000;
-  --border:     #000000;
-  --accent:     #F6C947;  /* single signature yellow — used sparingly */
-  --accent-red: #E63946;  /* secondary, for critical actions */
-  --text-dark:  #000000;
-  --text-mid:   #333333;
-  --text-light: #666666;
-  --muted:      #888888;
-  --shadow:     4px 4px 0 #000000;        /* hard offset, no blur */
-  --shadow-sm:  2px 2px 0 #000000;
-  --radius:     0;
-  --bw:         1.5px;                    /* default border weight */
+  --line:       #e6e3dd;                  /* soft hairline, not hard black */
+  --border:     #e6e3dd;
+  --accent:     #c8102e;                  /* rust — matches index.html's --accent, replaces brutalist yellow */
+  --accent-red: #c8102e;
+  --text-dark:  #16130f;
+  --text-mid:   #3c4650;
+  --text-light: #6b7481;
+  --muted:      #8b95a0;
+  --shadow:     0 1px 3px rgba(22,19,15,0.07), 0 8px 20px rgba(22,19,15,0.05);  /* soft, no hard offset */
+  --shadow-sm:  0 1px 2px rgba(22,19,15,0.06);
+  --radius:     14px;
+  --bw:         1px;                      /* thinner, softer default border weight */
   /* Legacy aliases — kept so existing class hooks resolve */
-  --navy:       #000000;
+  --navy:       #16130f;
   --navy-mid:   #1a1a1a;
-  --teal:       #000000;                   /* old gold-as-accent → ink */
-  --teal-light: #FAFAFA;
+  --teal:       #16130f;
+  --teal-light: #faf8f4;
   --font:       'Inter', system-ui, -apple-system, sans-serif;
   --font-mono:  'JetBrains Mono', 'SF Mono', Menlo, monospace;
-  --font-serif: 'Space Grotesk', 'Inter', system-ui, sans-serif;  /* now grotesque display */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;  /* real editorial serif, matches index.html */
 }
 
 /* ── Reset ── */
@@ -40,12 +40,12 @@
 html { scroll-behavior: smooth; font-size: 16px; }
 body { font-family: var(--font); color: var(--text-dark); background: var(--white); line-height: 1.65; }
 img { max-width: 100%; display: block; }
-a { color: var(--black); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: background 0.15s; }
-a:hover { background: var(--accent); color: var(--black); }
+a { color: var(--black); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 0.15s; }
+a:hover { color: var(--accent); }
 
 /* ── Typography (Refined Neo-Brutalism) ── */
-h1 { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--black); }
-h2 { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; color: var(--black); }
+h1 { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; color: var(--black); }
+h2 { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; color: var(--black); }
 h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.005em; color: var(--black); }
 h4 { font-size: 0.95rem; font-weight: 700; color: var(--black); }
 p  { color: var(--text-mid); }
@@ -87,7 +87,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
   color: var(--black);
   margin-bottom: 12px;
   padding: 2px 8px;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   background: var(--white);
 }
 .section-dark .label, .section-dark .section-eyebrow { color: var(--white); border-color: var(--white); background: transparent; }
@@ -103,7 +103,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.12s, box-shadow 0.12s;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   background: var(--white);
   color: var(--black);
   text-decoration: none;
@@ -129,7 +129,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
   z-index: 999;
   background: var(--white);
   backdrop-filter: none;
-  border-bottom: var(--bw) solid var(--black);
+  border-bottom: var(--bw) solid var(--border);
   height: 64px;
   display: flex;
   align-items: center;
@@ -157,7 +157,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
    blew out #nav's fixed 64px height and pushed the brand text down into the
    page-header band below it -- visible on every page using this shared nav. */
 .nav-logo .brand-mark { width: 28px; height: 28px; flex: none; display: block; }
-.nav-logo span { color: var(--black); background: var(--accent); padding: 0 4px; }
+.nav-logo span { color: var(--black); }
 .nav-links {
   display: flex;
   list-style: none;
@@ -175,18 +175,16 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
   transition: background 0.12s;
   text-decoration: none;
 }
-.nav-links a:hover, .nav-links a.active {
-  color: var(--black);
-  background: var(--accent);
-}
+.nav-links a:hover { color: var(--black); }
+.nav-links a.active { color: var(--black); border-bottom: 2px solid var(--accent); padding-bottom: 3px; background: transparent; }
 .nav-cta {
   background: var(--black) !important;
   color: var(--white) !important;
   padding: 7px 16px !important;
-  border-radius: 0;
+  border-radius: 20px;
   border: var(--bw) solid var(--black);
 }
-.nav-cta:hover { background: var(--accent) !important; color: var(--black) !important; }
+.nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; border-color: var(--accent) !important; }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
 .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--black); margin: 5px 0; transition: 0.3s; }
 
@@ -199,7 +197,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
   padding-top: 64px;
   position: relative;
   overflow: hidden;
-  border-bottom: var(--bw) solid var(--black);
+  border-bottom: var(--bw) solid var(--border);
 }
 /* Exposed grid pattern — structural honesty */
 .hero::before {
@@ -214,20 +212,20 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
 .hero-content { position: relative; z-index: 1; max-width: 760px; }
 .hero-tag {
   display: inline-block;
-  background: var(--accent);
-  border: var(--bw) solid var(--black);
-  color: var(--black);
+  background: var(--paper);
+  border: var(--bw) solid var(--border);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 4px 12px;
-  border-radius: 0;
+  border-radius: 999px;
   margin-bottom: 24px;
 }
 .hero h1 { color: var(--black); margin-bottom: 20px; }
-.hero h1 span { color: var(--black); background: var(--accent); padding: 0 8px; }
+.hero h1 span { color: var(--accent); }
 .hero p { font-size: 1.08rem; color: var(--text-mid); margin-bottom: 36px; max-width: 600px; line-height: 1.55; }
 .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-stats {
@@ -235,7 +233,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
   gap: 0;
   margin-top: 64px;
   padding-top: 0;
-  border-top: var(--bw) solid var(--black);
+  border-top: var(--bw) solid var(--border);
 }
 .hero-stats > div {
   padding: 24px 28px 24px 0;
@@ -264,7 +262,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
 /* ── CARDS (hard borders, hard offset shadow on hover) ── */
 .card {
   background: var(--white);
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   border-radius: 0;
   padding: 24px;
   box-shadow: none;
@@ -274,7 +272,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
 .card-icon {
   width: 40px; height: 40px;
   background: var(--white);
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   border-radius: 0;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 14px;
@@ -288,7 +286,7 @@ small { font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mo
   display: inline-block;
   background: var(--white);
   color: var(--black);
-  border: 1px solid var(--black);
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
@@ -456,7 +454,7 @@ footer {
   padding: 120px 0 60px;
   position: relative;
   overflow: hidden;
-  border-bottom: var(--bw) solid var(--black);
+  border-bottom: var(--bw) solid var(--border);
 }
 .page-header::before {
   content: '';
@@ -522,8 +520,8 @@ footer {
   .nav-links.open { display: flex; }
   .nav-links li { width: 100%; }
   .nav-links a { color: var(--white); display: block; padding: 12px 14px; font-size: 0.9rem; }
-  .nav-links a:hover, .nav-links a.active { color: var(--black); background: var(--accent); }
-  .nav-cta { background: var(--accent) !important; color: var(--black) !important; border-color: var(--accent) !important; text-align: center; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); background: transparent; }
+  .nav-cta { background: var(--black) !important; color: var(--white) !important; border-color: var(--black) !important; text-align: center; }
   .nav-cta:hover { background: var(--white) !important; }
   .nav-toggle { display: block; }
   .proc-table { font-size: 0.78rem; }
@@ -613,7 +611,7 @@ footer {
 .proc-card-docket {
   font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500;
   color: var(--black); background: var(--white);
-  border: 1px solid var(--black);
+  border: 1px solid var(--border);
   padding: 1px 7px; border-radius: 0;
   letter-spacing: 0.02em;
 }
@@ -635,7 +633,7 @@ footer {
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 0;
-  border: 1.5px solid var(--black);
+  border: 1.5px solid var(--border);
   background: var(--white);
   color: var(--black);
   text-decoration: none;
@@ -647,7 +645,7 @@ footer {
   color: var(--white);
   border-color: var(--black);
   transform: translate(-1px,-1px);
-  box-shadow: 2px 2px 0 var(--black);
+  box-shadow: var(--shadow);
 }
 
 /* ── Source bar ── */
@@ -813,7 +811,7 @@ footer {
 .svc,
 .toolkit-cols .tk-card {
   border-radius: 0 !important;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   box-shadow: none;
   background: var(--white);
   transition: transform 0.12s, box-shadow 0.12s;
@@ -829,7 +827,7 @@ footer {
 /* Status badges (calreg) — square, hard borders, monospace */
 .status-badge {
   border-radius: 0 !important;
-  border: 1px solid var(--black);
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -845,7 +843,7 @@ footer {
 /* Filter pills (calreg + calnews) */
 .cr-pill, .filter-pill, .pill {
   border-radius: 0 !important;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   background: var(--white);
   color: var(--black);
   font-family: var(--font-mono);
@@ -894,7 +892,7 @@ footer {
   font-size: 0.78rem;
   color: var(--black);
   background: var(--white);
-  border: 1px solid var(--black);
+  border: 1px solid var(--border);
   padding: 1px 6px;
   border-radius: 0 !important;
 }
@@ -902,7 +900,7 @@ footer {
 /* Section dividers — hard rule */
 .divider, hr {
   border: none;
-  border-top: var(--bw) solid var(--black);
+  border-top: var(--bw) solid var(--border);
   margin: 18px 0;
 }
 
@@ -942,7 +940,7 @@ footer {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.02em;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   padding: 6px 10px;
   margin-bottom: 6px;
   background: var(--white);
@@ -955,7 +953,7 @@ footer {
 
 /* Page bg override */
 body { background: var(--white) !important; }
-.section-alt { background: var(--paper); border-top: var(--bw) solid var(--black); border-bottom: var(--bw) solid var(--black); }
+.section-alt { background: var(--paper); border-top: var(--bw) solid var(--border); border-bottom: var(--bw) solid var(--border); }
 .section-dark { background: var(--black); color: var(--white); }
 
 /* Section spacing */
@@ -965,7 +963,7 @@ body { background: var(--white) !important; }
 /* Tables (publications, regulatory record) */
 table {
   border-collapse: collapse;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
 }
 th {
   background: var(--black);
@@ -976,7 +974,7 @@ th {
   text-transform: uppercase;
   text-align: left;
   padding: 8px 12px;
-  border-bottom: var(--bw) solid var(--black);
+  border-bottom: var(--bw) solid var(--border);
 }
 td {
   padding: 8px 12px;
@@ -988,7 +986,7 @@ tr:hover td { background: var(--paper); }
 /* Forms (contact) */
 input, textarea, select {
   border-radius: 0 !important;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   background: var(--white);
   font-family: var(--font);
   font-size: 0.92rem;
@@ -1002,7 +1000,7 @@ input:focus, textarea:focus, select:focus {
 
 /* Footer */
 footer, .footer {
-  border-top: var(--bw) solid var(--black);
+  border-top: var(--bw) solid var(--border);
   background: var(--white);
   color: var(--text-mid);
   font-family: var(--font-mono);
@@ -1015,14 +1013,8 @@ footer, .footer {
   text-shadow: none !important;
   background: var(--accent) !important;
   color: var(--black) !important;
-  border: var(--bw) solid var(--black);
+  border: var(--bw) solid var(--border);
   border-radius: 0 !important;
   font-weight: 800;
 }
 
-/* TEMPORARY (added 2026-11-16): FirstPrinciples nav tab hidden site-wide, pending
-   the author's instruction to restore it. Catches every nav/footer instance
-   (main.js NAV_HTML/FOOTER_HTML injection, index.html, calnews.html, and
-   firstprinciples.html's own nav) via a single attribute-selector rule, so no
-   per-page edits are needed to undo this -- just delete this rule. */
-a[href="firstprinciples.html"] { display: none !important; }

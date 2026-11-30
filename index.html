@@ -30,6 +30,7 @@
       --bg:#ffffff; --ink:#16130f; --body:#3c4650; --muted:#8b95a0; --faint:#aeb6bf;
       --line:#e6e3dd; --panel:#faf8f4; --panel-strong:#f1ece3;
       --accent:#c8102e; --accent-dk:#9d0c23;
+      --serif:Georgia,'Iowan Old Style','Palatino Linotype','Book Antiqua',serif;
       --maxw:940px;
     }
     *{box-sizing:border-box; margin:0; padding:0}
@@ -75,14 +76,20 @@
     .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
     section{padding:64px 0}
     .eyebrow{font-size:0.74rem; text-transform:uppercase; letter-spacing:0.16em; color:var(--accent); font-weight:700; margin-bottom:14px}
-    h2{font-size:clamp(1.5rem,3vw,2rem); font-weight:700; letter-spacing:-0.025em; margin-bottom:8px; color:var(--ink)}
+    h2{font-family:var(--serif); font-size:clamp(1.6rem,3.2vw,2.15rem); font-weight:400; letter-spacing:-0.01em; margin-bottom:8px; color:var(--ink)}
     .lead{color:var(--body); max-width:640px; font-size:1.02rem}
     .hr{height:1px; background:var(--line); border:0; margin:0}
 
     /* ---------- hero ---------- */
-    .hero{min-height:92vh; display:flex; flex-direction:column; justify-content:center; padding-top:120px; padding-bottom:60px}
-    .hero h1{font-size:clamp(2.6rem,7vw,4.4rem); font-weight:700; letter-spacing:-0.04em; line-height:1.02; color:var(--ink)}
+    .hero{min-height:92vh; display:flex; flex-direction:column; justify-content:center; padding-top:120px; padding-bottom:60px; position:relative}
+    .hero h1{font-family:var(--serif); font-size:clamp(2.8rem,7vw,4.8rem); font-weight:400; letter-spacing:-0.01em; line-height:1.05; color:var(--ink)}
     .hero .role{margin-top:16px; font-size:1.05rem; color:var(--muted); font-weight:500}
+    .trust-bar{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:22px; font-size:0.82rem; color:var(--muted)}
+    .trust-bar .badge{display:inline-flex; align-items:center; gap:7px}
+    .trust-bar .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none}
+    .trust-bar .sep{color:var(--faint)}
+    .hero-art{position:absolute; right:-40px; top:48%; transform:translateY(-50%); width:360px; height:360px; opacity:0.9; pointer-events:none}
+    @media (max-width:1180px){.hero-art{display:none}}
     .hero .profile-links{margin-top:12px; font-size:0.95rem; color:var(--muted); display:flex; gap:10px; flex-wrap:wrap; align-items:center}
     .hero .profile-links .sep{color:var(--faint)}
     /* The site-wide rule above is a{text-decoration:none}; hero links opt back in
@@ -105,7 +112,13 @@
     .nav-links a.nav-cta{color:#fff; background:var(--accent); border-radius:20px; padding:6px 15px; font-weight:600}
     .nav-links a.nav-cta:hover{background:var(--accent-dk); color:#fff}
     /* Subscribe band */
-    .sub-card{border:1px solid var(--ink); border-radius:18px; background:var(--ink); color:#fff; padding:38px 28px; text-align:center}
+    .sub-card{border:1px solid var(--ink); border-radius:18px; color:#fff; padding:38px 28px; text-align:center; position:relative; overflow:hidden;
+      background:
+        radial-gradient(900px 500px at 75% 0%, rgba(200,16,46,0.22), transparent 60%),
+        var(--ink);}
+    .sub-card::before{content:"";position:absolute; inset:0; opacity:0.5; mix-blend-mode:overlay; pointer-events:none;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+    .sub-card > *{position:relative; z-index:1}
     .sub-card h2{color:#fff; margin-bottom:10px}
     .sub-card .eyebrow{color:var(--accent); margin-bottom:10px}
     .sub-card p{color:rgba(255,255,255,0.78); max-width:620px; margin:0 auto 22px}
@@ -117,9 +130,13 @@
     .tools{display:grid; grid-template-columns:1fr 1fr; gap:18px}
     .tool{display:block; padding:26px; border:1px solid var(--line); border-radius:18px; background:var(--panel); transition:background .2s, transform .15s, border-color .2s}
     .tool:hover{background:#fff; transform:translateY(-2px); border-color:var(--accent)}
-    .tool h3{font-size:1.2rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:9px; color:var(--ink)}
-    .tool p{color:var(--body); font-size:0.95rem}
+    .tool h3{font-size:1.2rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:10px; color:var(--ink)}
+    .tool p{color:var(--body); font-size:0.92rem}
     .tool .go{margin-top:16px; color:var(--accent); font-size:0.9rem; font-weight:600}
+    .tool-icon{width:34px; height:34px; flex:none; border-radius:9px; background:var(--panel-strong);
+      display:flex; align-items:center; justify-content:center; color:var(--accent)}
+    .tool-icon svg{width:19px; height:19px}
+    .tool:hover .tool-icon{background:var(--ink); color:#fff}
 
     /* ---------- timeline ---------- */
     .tl{display:flex; flex-direction:column; gap:14px; margin-top:8px}
@@ -206,10 +223,8 @@
         <a href="https://scholar.google.com/citations?hl=en&amp;user=7-pkRdcAAAAJ&amp;view_op=list_works" target="_blank" rel="noopener noreferrer">Google Scholar &#8599;</a>
       </div>
 
-      <p class="intro">I launched Jones-Awan as a volunteer practice to take on projects that are analytically interesting, have real potential for policy change, and deepen my connections in the California regulatory world.</p>
-      <p class="intro">I also contribute to the <a href="https://allianceforpolicyresearch.org/" target="_blank" rel="noopener noreferrer">Alliance for Policy Research</a>, an independent network of researchers &mdash; several of them former RAND colleagues &mdash; producing timely analysis on energy and climate policy.</p>
-      <p class="intro">Outside of work, I am a member of the West Los Angeles American Poolplayers Association, and enjoy hiking and biking.</p>
-      <p class="intro">I also serve on the <a href="https://www.venicenc.org/" target="_blank" rel="noopener noreferrer">Venice Neighborhood Council</a>&rsquo;s Land Use &amp; Planning Committee, where I work on automated citizen response and increased community participation.</p>
+      <p class="intro">I launched Jones-Awan to take on projects that are analytically interesting, have real potential for policy change, and keep me close to California&rsquo;s regulatory world &mdash; alongside the <a href="https://allianceforpolicyresearch.org/" target="_blank" rel="noopener noreferrer">Alliance for Policy Research</a>, an independent network of mostly former RAND colleagues.</p>
+      <p class="intro">Outside of work: the <a href="https://www.venicenc.org/" target="_blank" rel="noopener noreferrer">Venice Neighborhood Council</a>&rsquo;s Land Use &amp; Planning Committee, hiking, biking, and pool.</p>
 
       <div class="cta">
         <a href="https://forms.gle/UVf4Jzcv7RsYPdUg7" class="btn btn-sub" data-subscribe target="_blank" rel="noopener noreferrer">Subscribe now &#8594;</a>
@@ -219,6 +234,18 @@
 
       <p class="note">All opinions are my own and do not reflect the organizations I am affiliated with.</p>
     </div>
+
+    <svg class="hero-art" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" stroke="#e6e3dd" stroke-width="1"/>
+      <path d="M100 30 L70 170 M100 30 L130 170 M80 115 L120 115 M86 145 L114 145" stroke="#16130f" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M50 170 H150" stroke="#16130f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M100 30 C60 55 150 70 100 95" stroke="#c8102e" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="100" cy="30" r="4" fill="#c8102e"/>
+      <circle cx="45" cy="60" r="2.5" fill="#16130f" opacity="0.5"/>
+      <circle cx="160" cy="75" r="2.5" fill="#16130f" opacity="0.5"/>
+      <circle cx="155" cy="140" r="2.5" fill="#16130f" opacity="0.5"/>
+      <path d="M45 60 L80 115 M160 75 L120 115 M155 140 L114 145" stroke="#16130f" stroke-width="0.8" stroke-linecap="round" opacity="0.35"/>
+    </svg>
   </header>
 
   <hr class="hr">
@@ -228,26 +255,26 @@
     <div class="wrap">
       <div class="eyebrow">What I&rsquo;m building</div>
       <h2>Making the rules legible</h2>
-      <p class="lead" style="margin-bottom:26px">The aim of CalReg is to make regulatory proceedings that affect rates simpler and more transparent, with news updates and real-time analysis alongside.</p>
+      <p class="lead" style="margin-bottom:26px">Tools that make the proceedings, news and markets behind California energy rates easier to follow.</p>
       <div class="tools">
         <a class="tool" href="calreg.html">
-          <h3>&#9878; CalReg</h3>
+          <h3><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0l-3-6Zm14 0l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg></span>CalReg</h3>
           <p>A plain-language monitor of CPUC applications and proposed decisions, organized by period so the proceedings that move rates are easy to follow.</p>
           <div class="go">Open the docket monitor &#8594;</div>
         </a>
         <a class="tool" href="calnews.html">
-          <h3>&#128240; CalNews</h3>
+          <h3><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2-2H4V5Z"/><path d="M4 5v14a2 2 0 0 0 2 2h0M8 9h7M8 13h7M8 17h4"/></svg></span>CalNews</h3>
           <p>A weekly digest of California energy and climate developments, pairing formal CPUC and CEC actions with the reporting around them.</p>
           <div class="go">Read this week &#8594;</div>
         </a>
         <a class="tool" href="data-center-explorer.html">
-          <h3>&#128510; Data Center Explorer</h3>
-          <p>A map of the US data center buildout, a tracker of state large-load rate bills, and a literature review of what current research actually finds on data centers and electricity rates.</p>
+          <h3><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>Data Center Explorer</h3>
+          <p>A map of the US data center buildout, a tracker of state large-load rate bills, and a literature review of what the research actually finds on data centers and electricity rates.</p>
           <div class="go">Explore the buildout &#8594;</div>
         </a>
         <a class="tool" href="firstprinciples.html">
-          <h3>&#128200; Stocks</h3>
-          <p>FirstPrinciples tracks 130 energy-sector stocks and ETFs &mdash; an overview, explorer and fundamentals view, plus Buy Signals, Short-Term Picks and Prediction Accuracy screens built on literature-grounded signals, alongside a subscriber factor-model ranking in Picks.</p>
+          <h3><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-8M20 7h-4v4"/></svg></span>Stocks</h3>
+          <p>FirstPrinciples tracks 130 energy-sector stocks and ETFs: an overview, explorer and fundamentals view, plus Buy Signals, Short-Term Picks and Prediction Accuracy screens built on literature-grounded signals.</p>
           <div class="go">Explore FirstPrinciples &#8594;</div>
         </a>
       </div>
@@ -262,12 +289,12 @@
       <div class="eyebrow">Public writing</div>
       <h2>Op-eds &amp; commentary</h2>
       <div style="margin-top:8px">
-        <div class="item"><div class="m">Utility Dive · April 2, 2026</div><div class="t"><a href="https://www.utilitydive.com/news/california-approved-a-gas-pipeline-solution-now-comes-the-hard-part/812087/" target="_blank" rel="noopener noreferrer">California Approved a Gas Pipeline Solution. Now Comes the Hard Part. &#8599;</a></div><p>Approving SB 1221&rsquo;s neighborhood-decarbonization pilots was the easy step; the hard part is picking zones and cost-effectiveness rules that counter utilities&rsquo; incentive to keep spending on gas pipelines. Argues the CPUC should use CalEnviroScreen to prioritize high-burden inland communities over well-organized coastal ones.</p></div>
-        <div class="item"><div class="m">CalMatters · March 3, 2026</div><div class="t"><a href="https://calmatters.org/commentary/2026/03/decarbonize-neighborhoods-natural-gas-california/" target="_blank" rel="noopener noreferrer">California Should Help Neighborhoods &ldquo;Decarbonize,&rdquo; Leave Natural Gas &#8599;</a></div><p>The state&rsquo;s neighborhood-decarbonization pilots risk deepening energy inequity unless the CPUC targets the communities that need them most. Calls for transparent, data-driven zone selection over well-resourced coastal neighborhoods.</p></div>
-        <div class="item"><div class="m">Memphis Flyer · December 11, 2024</div><div class="t"><a href="https://www.memphisflyer.com/colossus/" target="_blank" rel="noopener noreferrer">Colossus &#8599;</a></div><p>xAI&rsquo;s Colossus supercomputer runs on 18 gas turbines in South Memphis, emitting heavily without full air permits. The burden lands on a predominantly Black community with elevated asthma and cancer rates, for just 32 of a promised 300 jobs.</p></div>
-        <div class="item"><div class="m">CalMatters · March 31, 2022</div><div class="t"><a href="https://calmatters.org/commentary/2022/03/how-we-might-better-live-with-oil-in-california/" target="_blank" rel="noopener noreferrer">How We Might Better Live With Oil in California &#8599;</a></div><p>Examines California&rsquo;s contradiction as a climate leader and a major oil producer, and proposes community-inclusive governance for oil and gas operations. Highlights the disproportionate health toll on Hispanic and Black communities living near wells. With Aaron Clark-Ginsberg.</p></div>
-        <div class="item"><div class="m">RAND Commentary · March 2019</div><div class="t"><a href="https://www.rand.org/pubs/commentary/2019/03/lessening-leakages-how-water-systems-can-learn-from.html" target="_blank" rel="noopener noreferrer">Lessening Leakages: How Water Systems Can Learn From Smart Electric Grids &#8599;</a></div><p>Applies smart-grid sensing and data analytics to reduce losses in water-distribution systems. An early, cross-sector case for sensor-driven infrastructure management. With M.E. Miro and M.E. Marlier.</p></div>
-        <div class="item"><div class="m">The National Interest · October 2018</div><div class="t"><a href="https://www.rand.org/pubs/commentary/2018/10/new-pakistan-old-challenges.html" target="_blank" rel="noopener noreferrer">New Pakistan, Old Challenges &#8599;</a></div><p>Assesses Pakistan after Imran Khan&rsquo;s PTI unseated entrenched dynasties in the 2018 election. Argues that persistent poverty and ambivalence on counterterrorism keep its democracy, and its nuclear arsenal, a global risk. With Rafiq Dossani.</p></div>
+        <div class="item"><div class="m">Utility Dive · April 2, 2026</div><div class="t"><a href="https://www.utilitydive.com/news/california-approved-a-gas-pipeline-solution-now-comes-the-hard-part/812087/" target="_blank" rel="noopener noreferrer">California Approved a Gas Pipeline Solution. Now Comes the Hard Part. &#8599;</a></div><p>The hard part: picking zones that counter utilities&rsquo; incentive to keep spending on gas pipelines.</p></div>
+        <div class="item"><div class="m">CalMatters · March 3, 2026</div><div class="t"><a href="https://calmatters.org/commentary/2026/03/decarbonize-neighborhoods-natural-gas-california/" target="_blank" rel="noopener noreferrer">California Should Help Neighborhoods &ldquo;Decarbonize,&rdquo; Leave Natural Gas &#8599;</a></div><p>Neighborhood-decarbonization pilots risk deepening energy inequity without transparent, data-driven zone selection.</p></div>
+        <div class="item"><div class="m">Memphis Flyer · December 11, 2024</div><div class="t"><a href="https://www.memphisflyer.com/colossus/" target="_blank" rel="noopener noreferrer">Colossus &#8599;</a></div><p>xAI&rsquo;s Colossus runs 18 gas turbines, unpermitted, next to a majority-Black Memphis neighborhood &mdash; for 32 of a promised 300 jobs.</p></div>
+        <div class="item"><div class="m">CalMatters · March 31, 2022</div><div class="t"><a href="https://calmatters.org/commentary/2022/03/how-we-might-better-live-with-oil-in-california/" target="_blank" rel="noopener noreferrer">How We Might Better Live With Oil in California &#8599;</a></div><p>California is a climate leader and a major oil producer; makes the case for community-inclusive oil-field governance. With Aaron Clark-Ginsberg.</p></div>
+        <div class="item"><div class="m">RAND Commentary · March 2019</div><div class="t"><a href="https://www.rand.org/pubs/commentary/2019/03/lessening-leakages-how-water-systems-can-learn-from.html" target="_blank" rel="noopener noreferrer">Lessening Leakages: How Water Systems Can Learn From Smart Electric Grids &#8599;</a></div><p>What water utilities can borrow from smart-grid sensing to cut distribution losses. With M.E. Miro and M.E. Marlier.</p></div>
+        <div class="item"><div class="m">The National Interest · October 2018</div><div class="t"><a href="https://www.rand.org/pubs/commentary/2018/10/new-pakistan-old-challenges.html" target="_blank" rel="noopener noreferrer">New Pakistan, Old Challenges &#8599;</a></div><p>After Imran Khan&rsquo;s 2018 win, persistent poverty keeps Pakistan&rsquo;s democracy &mdash; and its nuclear arsenal &mdash; a global risk. With Rafiq Dossani.</p></div>
       </div>
     </div>
   </section>
@@ -346,7 +373,7 @@
         <summary>Selected CPUC proceedings <span class="chev">&#9656;</span></summary>
         <table class="proc"><tbody>
           <tr><td class="dk"><a href="https://apps.cpuc.ca.gov/apex/f?p=401:56:0::NO:RP,57,RIR:P5_PROCEEDING_SELECT:A2503009" target="_blank" rel="noopener noreferrer">A.25-03-009 &#8599;</a></td><td>Edison NextGen ERP (cloud transformation)</td><td class="st">Ongoing</td></tr>
-          <tr><td class="dk"><a href="https://apps.cpuc.ca.gov/apex/f?p=401:56:0::NO:RP,57,RIR:P5_PROCEEDING_SELECT:A2410014" target="_blank" rel="noopener noreferrer">A.24-10-014 &#8599;</a></td><td>PG&amp;E Updated Peak Day Supply Standard</td><td class="st">Settled</td></tr>
+          <tr><td class="dk"><a href="https://apps.cpuc.ca.gov/apex/f?p=401:56:0::NO:RP,57,RIR:P5_PROCEEDING_SELECT:A2407020" target="_blank" rel="noopener noreferrer">A.24-07-020 &#8599;</a></td><td>PG&amp;E Updated Peak Day Supply Standard</td><td class="st">Settled</td></tr>
           <tr><td class="dk"><a href="https://apps.cpuc.ca.gov/apex/f?p=401:56:0::NO:RP,57,RIR:P5_PROCEEDING_SELECT:A2505009" target="_blank" rel="noopener noreferrer">A.25-05-009 &#8599;</a></td><td>PG&amp;E 2027 General Rate Case</td><td class="st">Ongoing</td></tr>
           <tr><td class="dk"><a href="https://apps.cpuc.ca.gov/apex/f?p=401:56:0::NO:RP,57,RIR:P5_PROCEEDING_SELECT:A2405008" target="_blank" rel="noopener noreferrer">A.24-05-008 &#8599;</a></td><td>PG&amp;E 2024 RAMP Application</td><td class="st">Concluded</td></tr>
           <tr><td class="dk"><a href="https://apps.cpuc.ca.gov/apex/f?p=401:56:0::NO:RP,57,RIR:P5_PROCEEDING_SELECT:A2403011" target="_blank" rel="noopener noreferrer">A.24-03-011 &#8599;</a></td><td>PG&amp;E Gas AMI Application</td><td class="st">Settled</td></tr>
